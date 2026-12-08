@@ -1,0 +1,20 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+
+export type DomainsIntegrationsRequest = {
+  /** The URI of the S3 bucket or any other type of data source. */
+  uri: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const domainsIntegrationsRequestSchema: Schema<DomainsIntegrationsRequest> =
+  s.object<DomainsIntegrationsRequest>(
+    {
+      uri: s.string(),
+      _keysMap: {
+        uri: "Uri",
+      },
+    },
+    { additionalProperties: s.json() },
+  );

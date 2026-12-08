@@ -1,0 +1,26 @@
+import * as s from "../core/validation/index.js";
+import type { EnumSchema } from "../core/validation/schema.js";
+
+export const IntegrationTypeListIntegrationAssociations = {
+  Event: "EVENT",
+  VoiceId: "VOICE_ID",
+  PinpointApp: "PINPOINT_APP",
+  WisdomAssistant: "WISDOM_ASSISTANT",
+  WisdomKnowledgeBase: "WISDOM_KNOWLEDGE_BASE",
+  WisdomQuickResponses: "WISDOM_QUICK_RESPONSES",
+  QMessageTemplates: "Q_MESSAGE_TEMPLATES",
+  CasesDomain: "CASES_DOMAIN",
+  Application: "APPLICATION",
+  FileScanner: "FILE_SCANNER",
+  SesIdentity: "SES_IDENTITY",
+  AnalyticsConnector: "ANALYTICS_CONNECTOR",
+  CallTransferConnector: "CALL_TRANSFER_CONNECTOR",
+  CognitoUserPool: "COGNITO_USER_POOL",
+  MessageProcessor: "MESSAGE_PROCESSOR",
+} as const;
+export type IntegrationTypeListIntegrationAssociations =
+  | (typeof IntegrationTypeListIntegrationAssociations)[keyof typeof IntegrationTypeListIntegrationAssociations]
+  | (string & {});
+
+export const integrationTypeListIntegrationAssociationsSchema: EnumSchema<IntegrationTypeListIntegrationAssociations> =
+  s.enumOf<IntegrationTypeListIntegrationAssociations>(IntegrationTypeListIntegrationAssociations);

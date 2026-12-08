@@ -1,0 +1,64 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { flowDefinitionSchema, type FlowDefinition } from "./flow-definition.js";
+import {
+  scopeAmazonConnectServiceIntegrationsApiSchema,
+  type ScopeAmazonConnectServiceIntegrationsApi,
+} from "./scope-amazon-connect-service-integrations-api.js";
+
+export type DomainsIntegrationsRequestPutIntegration = {
+  /** The URI of the S3 bucket or any other type of data source. */
+  uri?: string;
+  /** The name of the profile object type. */
+  objectTypeName?: string;
+  /**
+   * A map in which each key is an event type from an external application such as Segment or
+   * Shopify, and each value is an ObjectTypeName (template) used to ingest the event. It supports
+   * the following event types: SegmentIdentify, ShopifyCreateCustomers, ShopifyUpdateCustomers,
+   * ShopifyCreateDraftOrders, ShopifyUpdateDraftOrders, ShopifyCreateOrders, and
+   * ShopifyUpdatedOrders.
+   */
+  objectTypeNames?: Record<string, string>;
+  /** The tags used to organize, track, or control access for this resource. */
+  tags?: Record<string, string>;
+  flowDefinition?: FlowDefinition;
+  /**
+   * The Amazon Resource Name (ARN) of the IAM role. The Integration uses this role to make Customer
+   * Profiles requests on your behalf.
+   */
+  roleArn?: string;
+  /** A list of unique names for active event triggers associated with the integration. */
+  eventTriggerNames?: string[];
+  /**
+   * Specifies whether the integration applies to profile level data (associated with profiles) or
+   * domain level data (not associated with any specific profile). The default value is PROFILE.
+   */
+  scope?: ScopeAmazonConnectServiceIntegrationsApi;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const domainsIntegrationsRequestPutIntegrationSchema: Schema<DomainsIntegrationsRequestPutIntegration> =
+  s.object<DomainsIntegrationsRequestPutIntegration>(
+    {
+      uri: s.optional(s.string()),
+      objectTypeName: s.optional(s.string()),
+      objectTypeNames: s.optional(s.record(s.string(), s.string())),
+      tags: s.optional(s.record(s.string(), s.string())),
+      flowDefinition: s.optional(s.lazy(() => flowDefinitionSchema)),
+      roleArn: s.optional(s.string()),
+      eventTriggerNames: s.optional(s.array(s.string())),
+      scope: s.optional(s.lazy(() => scopeAmazonConnectServiceIntegrationsApiSchema)),
+      _keysMap: {
+        uri: "Uri",
+        objectTypeName: "ObjectTypeName",
+        objectTypeNames: "ObjectTypeNames",
+        tags: "Tags",
+        flowDefinition: "FlowDefinition",
+        roleArn: "RoleArn",
+        eventTriggerNames: "EventTriggerNames",
+        scope: "Scope",
+      },
+    },
+    { additionalProperties: s.json() },
+  );
